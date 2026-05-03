@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INEP - Instituto Nacional de Emprego | Moçambique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary: #064e3b;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .moz-strip {
+            height: 5px;
+            background: linear-gradient(to right, #009739 25%, #FFD100 25%, #FFD100 50%, #000000 50%, #000000 75%, #EF3340 75%);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+        }
+
+        .stepper-dot.active {
+            @apply bg-emerald-600 ring-4 ring-emerald-100;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .job-card {
+            @apply bg-white border border-slate-200 rounded-2xl p-6 transition-all hover:shadow-xl hover:border-emerald-500 hover:-translate-y-1 flex flex-col h-full;
+        }
+
+        .new-job-reveal {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="moz-strip"></div>
+    
+    <!-- Navegação -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 overflow-hidden flex items-center justify-center">
+                    <img src="https://i.postimg.cc/503nCv1y/Whats-App-Image-2026-05-03-at-18-27-53-removebg-preview.png" alt="INEP Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/50?text=INEP'">
+                </div>
+                <div>
+                    <h1 class="font-heading font-extrabold text-xl text-slate-900 leading-tight">INEP</h1>
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Portal do Emprego</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#vagas" class="hover:text-emerald-700">Explorar Vagas</a>
+                <a href="#form-inscricao" class="hover:text-emerald-700">Inscrição</a>
+                <a href="#" class="hover:text-emerald-700">Sobre</a>
+                <button onclick="document.getElementById('form-inscricao').scrollIntoView()" class="bg-emerald-700 text-white px-5 py-2.5 rounded-xl hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-900/20">
+                    Registar Currículo
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-gradient text-white py-20 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="inline-block px-4 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 text-[10px] font-bold uppercase tracking-widest mb-6">
+                    Ministério do Trabalho e Segurança Social
+                </div>
+                <h2 class="font-heading text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                    O seu futuro profissional <span class="text-emerald-400">começa aqui.</span>
+                </h2>
+                <p class="text-lg text-emerald-100/70 mb-10 max-w-lg leading-relaxed">
+                    A plataforma oficial do Governo de Moçambique para facilitar o acesso ao emprego digno nas maiores empresas do país.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-lg border border-white/10">
+                        <i data-lucide="users" class="w-5 h-5 text-emerald-400"></i>
+                        <span class="text-sm font-bold">15.2k Candidatos</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-lg border border-white/10">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+                        <span class="text-sm font-bold">580 Vagas Corporativas</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hidden lg:block">
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-[2.5rem] border border-white/10 shadow-2xl">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="font-bold">Colocações Recentes</h3>
+                        <span class="text-[10px] font-bold bg-emerald-500 px-2 py-0.5 rounded text-white">LIVE</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-white/10 p-4 rounded-2xl flex items-center gap-4">
+                            <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center font-bold">AM</div>
+                            <div>
+                                <p class="text-sm font-bold">Anabela Muchanga</p>
+                                <p class="text-xs text-white/50">Colocada no BCI • Maputo, Moçambique</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-2xl flex items-center gap-4 opacity-75">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold">JS</div>
+                            <div>
+                                <p class="text-sm font-bold">José Sitoe</p>
+                                <p class="text-xs text-white/50">Colocado na Cornelder • Beira, Moçambique</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Vagas Grid -->
+    <section id="vagas" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h3 class="font-heading text-3xl font-extrabold text-slate-900 mb-2">Vagas em Grandes Empresas</h3>
+                <p class="text-slate-500 font-medium">Oportunidades de carreira nas maiores organizações nacionais.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                 <span class="text-sm font-bold text-emerald-600 bg-emerald-50 px-4 py-2 rounded-lg border border-emerald-100">
+                    580 Vagas Disponíveis
+                 </span>
+            </div>
+        </div>
+
+        <div id="job-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+            <!-- Vaga 1 - Cornelder -->
+            <div class="job-card">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100 text-emerald-700">
+                        <i data-lucide="anchor"></i>
+                    </div>
+                    <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Logística</span>
+                </div>
+                <h4 class="font-bold text-lg text-slate-900 mb-1">Gestor de Operações Portuárias</h4>
+                <p class="text-emerald-600 font-bold text-sm mb-4">Cornelder Moçambique</p>
+                <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i> BEIRA
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3 h-3"></i> FULL-TIME
+                    </span>
+                </div>
+                <button onclick="document.getElementById('form-inscricao').scrollIntoView()" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 transition-colors">Candidatar-se Agora</button>
+            </div>
+
+            <!-- Vaga 2 - BCI -->
+            <div class="job-card">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center border border-blue-100 text-blue-700">
+                        <i data-lucide="landmark"></i>
+                    </div>
+                    <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Banca</span>
+                </div>
+                <h4 class="font-bold text-lg text-slate-900 mb-1">Gerente de Conta Corporate</h4>
+                <p class="text-blue-600 font-bold text-sm mb-4">BCI Moçambique</p>
+                <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i> MAPUTO
+                    </span>
+                </div>
+                <button onclick="document.getElementById('form-inscricao').scrollIntoView()" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 transition-colors">Candidatar-se Agora</button>
+            </div>
+
+            <!-- Vaga 3 - Vodacom -->
+            <div class="job-card">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center border border-red-100 text-red-700">
+                        <i data-lucide="smartphone"></i>
+                    </div>
+                    <span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Telecom</span>
+                </div>
+                <h4 class="font-bold text-lg text-slate-900 mb-1">Especialista de Redes 5G</h4>
+                <p class="text-red-600 font-bold text-sm mb-4">Vodacom Moçambique</p>
+                <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                    <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i> MAPUTO
+                    </span>
+                </div>
+                <button onclick="document.getElementById('form-inscricao').scrollIntoView()" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 transition-colors">Candidatar-se Agora</button>
+            </div>
+
+            <!-- Botão Carregar Mais -->
+            <div id="btn-load-more" class="lg:col-span-3">
+                <button onclick="expandirVagas()" class="group w-full py-8 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center hover:border-emerald-500 hover:bg-emerald-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-white shadow-lg rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="plus" class="text-emerald-600 w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-lg">Explorar todas as 580 vagas</span>
+                    <span class="text-slate-400 text-sm font-medium">Sasol, Absa, CFM, Galp e mais</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Inscrição -->
+    <section id="form-inscricao" class="py-24 bg-slate-100">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-white rounded-[2rem] shadow-2xl border border-slate-200 overflow-hidden">
+                
+                <div class="bg-slate-50 px-10 py-8 border-b border-slate-100">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h3 class="font-heading text-2xl font-extrabold text-slate-900">Inscrição Profissional</h3>
+                            <p class="text-slate-500 text-sm font-medium">Cadastre-se para as vagas de elite.</p>
+                        </div>
+                        <div class="hidden sm:flex items-center gap-2">
+                            <div id="dot-1" class="stepper-dot active w-3 h-3 rounded-full"></div>
+                            <div class="w-6 h-[2px] bg-slate-200"></div>
+                            <div id="dot-2" class="stepper-dot w-3 h-3 rounded-full bg-slate-300"></div>
+                            <div class="w-6 h-[2px] bg-slate-200"></div>
+                            <div id="dot-3" class="stepper-dot w-3 h-3 rounded-full bg-slate-300"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-10">
+                    <!-- PASSO 1 -->
+                    <div id="step-1" class="step-content active">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Nome Completo</label>
+                                <input type="text" id="form-name" placeholder="Como no Bilhete de Identidade" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Data de Nascimento</label>
+                                <input type="date" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-semibold">
+                            </div>
+                            <button onclick="goToStep(2)" class="w-full bg-emerald-700 text-white py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all flex items-center justify-center gap-2">
+                                Próximo Passo <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 2 -->
+                    <div id="step-2" class="step-content">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Habilitações Literárias</label>
+                                <select class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-semibold cursor-pointer">
+                                    <option value="" disabled selected>Selecione o seu nível...</option>
+                                    <option>Licenciatura / Superior</option>
+                                    <option>Mestrado / Doutoramento</option>
+                                    <option>Técnico Profissional</option>
+                                    <option>Ensino Médio / 12ª Classe</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Escolha a vaga de emprego</label>
+                                <select class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-semibold cursor-pointer">
+                                    <option value="" disabled selected>Vaga desejada...</option>
+                                    <optgroup label="Destaques">
+                                        <option>Gestor de Operações Portuárias (Cornelder)</option>
+                                        <option>Gerente de Conta Corporate (BCI)</option>
+                                        <option>Especialista de Redes 5G (Vodacom)</option>
+                                    </optgroup>
+                                    <optgroup label="Outras Áreas">
+                                        <option>Analista de Crédito (Absa)</option>
+                                        <option>Técnico de Manutenção (Sasol)</option>
+                                        <option>Supervisor de Logística (CFM)</option>
+                                        <option>Administrativo / Atendimento</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="goToStep(1)" class="py-4 border border-slate-200 rounded-xl font-bold text-slate-600 hover:bg-slate-50">Voltar</button>
+                                <button onclick="goToStep(3)" class="bg-emerald-700 text-white py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all">Próximo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 3 -->
+                    <div id="step-3" class="step-content">
+                        <div class="space-y-6 text-center">
+                            <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="phone" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="font-bold text-xl">seu contacto de chamada</h4>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 font-black text-slate-400 pr-4 border-r border-slate-200">+258</span>
+                                <input type="tel" maxlength="9" placeholder="8X XXX XXXX" class="w-full p-4 pl-20 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-black text-lg">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 pt-4">
+                                <button onclick="goToStep(2)" class="py-4 border border-slate-200 rounded-xl font-bold text-slate-600 hover:bg-slate-50">Voltar</button>
+                                <button onclick="finishInscricao()" class="bg-emerald-700 text-white py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all">Finalizar Inscrição</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUCESSO -->
+                    <div id="step-success" class="step-content">
+                        <div class="text-center py-10">
+                            <div class="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-emerald-500/30">
+                                <i data-lucide="check" class="w-12 h-12"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-slate-900 mb-4 tracking-tighter">Perfil Ativado!</h3>
+                            <p class="text-slate-500 font-medium mb-10 italic">A sua candidatura foi pré-aprovada. Prossiga para a validação oficial no portal do Governo.</p>
+                            <button onclick="window.location.href='https://paginadecanditatura.netlify.app/'" class="w-full bg-slate-950 text-white py-5 rounded-2xl font-bold text-lg hover:bg-emerald-700 transition-all flex items-center justify-center gap-3">
+                                <i data-lucide="file-check" class="w-6 h-6"></i> Confirmar na Base de Dados
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-8">
+                    <div class="w-12 h-12 overflow-hidden flex items-center justify-center">
+                        <img src="https://i.postimg.cc/503nCv1y/Whats-App-Image-2026-05-03-at-18-27-53-removebg-preview.png" alt="INEP Logo" class="w-full h-full object-contain brightness-0 invert">
+                    </div>
+                    <span class="font-heading font-black text-2xl tracking-tighter">INEP</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+                    Instituto Nacional de Emprego. Conectando moçambicanos às melhores oportunidades corporativas desde 2004.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 text-emerald-400 uppercase text-[10px] tracking-widest">Institucional</h5>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-white">Ministério do Trabalho</a></li>
+                    <li><a href="#" class="hover:text-white">Centros de Recrutamento</a></li>
+                    <li><a href="#" class="hover:text-white">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 text-emerald-400 uppercase text-[10px] tracking-widest">Contacto</h5>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +258 21 440 220</li>
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> geral@inep.gov.mz</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Base de dados de novas vagas para carregar no "Explorar Tudo"
+        const novasVagas = [
+            {
+                titulo: "Gestor de Auditoria Sénior",
+                empresa: "Absa Bank Moçambique",
+                local: "MAPUTO",
+                icon: "shield-check",
+                cor: "red",
+                categoria: "Banca"
+            },
+            {
+                titulo: "Técnico de Perfuração",
+                empresa: "Sasol Moçambique",
+                local: "INHAMBANE",
+                icon: "drill",
+                cor: "blue",
+                categoria: "Energia"
+            },
+            {
+                titulo: "Supervisor de Logística",
+                empresa: "CFM - Caminhos de Ferro",
+                local: "NACALA",
+                icon: "truck",
+                cor: "emerald",
+                categoria: "Logística"
+            },
+            {
+                titulo: "Analista de Sistemas",
+                empresa: "Millennium BIM",
+                local: "MAPUTO",
+                icon: "code",
+                cor: "blue",
+                categoria: "TI"
+            },
+            {
+                titulo: "Engenheiro Elétrico",
+                empresa: "EDM",
+                local: "TETE",
+                icon: "zap",
+                cor: "yellow",
+                categoria: "Energia"
+            },
+            {
+                titulo: "Assistente Administrativo",
+                empresa: "Galp Energia",
+                local: "MAPUTO",
+                icon: "file-text",
+                cor: "orange",
+                categoria: "Admin"
+            }
+        ];
+
+        function expandirVagas() {
+            const container = document.getElementById('job-container');
+            const btn = document.getElementById('btn-load-more');
+            
+            // Remove o botão antes de adicionar as novas vagas
+            if(btn) btn.remove();
+
+            novasVagas.forEach(vaga => {
+                const card = document.createElement('div');
+                card.className = "job-card new-job-reveal";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 bg-${vaga.cor}-50 rounded-xl flex items-center justify-center border border-${vaga.cor}-100 text-${vaga.cor}-700">
+                            <i data-lucide="${vaga.icon}"></i>
+                        </div>
+                        <span class="bg-${vaga.cor}-100 text-${vaga.cor}-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">${vaga.categoria}</span>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-900 mb-1">${vaga.titulo}</h4>
+                    <p class="text-${vaga.cor}-600 font-bold text-sm mb-4">${vaga.empresa}</p>
+                    <div class="flex flex-wrap gap-2 mb-6 mt-auto">
+                        <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3 h-3"></i> ${vaga.local}
+                        </span>
+                    </div>
+                    <button onclick="document.getElementById('form-inscricao').scrollIntoView()" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-emerald-700 transition-colors">Candidatar-se Agora</button>
+                `;
+                container.appendChild(card);
+            });
+
+            // Recria os ícones do Lucide para as novas vagas
+            lucide.createIcons();
+            
+            // Adiciona uma mensagem de final de lista
+            const msg = document.createElement('div');
+            msg.className = "col-span-full py-12 text-center text-slate-400 font-medium";
+            msg.innerHTML = "Não existem mais vagas corporativas para o seu perfil no momento.";
+            container.appendChild(msg);
+        }
+
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.step-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.stepper-dot').forEach(dot => dot.classList.remove('active'));
+
+            const targetStep = document.getElementById('step-' + stepNumber);
+            if (targetStep) {
+                targetStep.classList.add('active');
+                for(let i=1; i<=stepNumber; i++) {
+                    const dot = document.getElementById('dot-' + i);
+                    if(dot) dot.classList.add('active');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function finishInscricao() {
+            document.querySelectorAll('.step-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('step-success').classList.add('active');
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
